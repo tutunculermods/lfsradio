@@ -1,0 +1,121 @@
+# LFS Radio
+
+In-game radio for Live for Speed, featuring Spotify/YouTube Music control and an equalizer.
+**No .exe, no InSim required**: simply place a single `dsound.dll` file into your LFS folder; the interface is rendered directly onto the game screen.
+
+- LFS already loads a `dsound.dll` file for audio. This DLL forwards game audio to Windows' native DirectSound while simultaneously launching the radio. It does not conflict with Weather (`d3d11.dll`) or RFS (`dinput8.dll`).
+- It relies exclusively on native Windows components: Media Foundation (for MP3/AAC decoding), WASAPI (for audio output), Direct3D 11 (for the interface), and WinRT media controls (for Spotify/YouTube Music). No additional DLLs are needed.
+
+## Installation
+1. With LFS closed, copy the `bin\dll\dsound.dll` file into your LFS directory (next to `LFS.exe`).
+2. Launch LFS and press **F7**.
+
+To uninstall, simply delete the `dsound.dll` file. Your settings and playlists can be found in the `LFS\lfsradyo\` folder. ## F7 Screen
+**Radio**
+- Currently playing station, "live" indicator, song title (if provided by the stream), and a live spectrum analyzer
+- Previous / Play-Pause / Next, volume slider (drag or use the mouse wheel), mute
+- Scrollable station list (via mouse wheel), refresh button
+- Supports MP3, AAC, HLS (m3u8), and .m3u/.pls streams
+
+**Spotify / YT Music**
+- Displays media currently playing on Windows (e.g., Spotify app, or YouTube Music in a browser like Chrome, Edge, or Firefox)
+- Shows cover art, song title, artist, album, and a progress bar; includes previous / play-pause / next controls
+- "Switch Source" option if multiple sources are available
+- "Open Spotify" / "Open YouTube Music" buttons
+- Radio playback pauses when music starts; music playback pauses when the radio starts
+- Note: Spotify/YouTube music cannot be played directly from within the game (due to licensing/terms); the application or browser must be open.
+
+**Equalizer**
+- 10-band (31 Hz – 16 kHz), ±12 dB; presets: Flat, Bass, Rock, Pop, Vocal, Electronic, Classical
+- Drag to adjust; use the mouse wheel for ±1 dB increments; right-click to reset; On/Off toggle
+- Applies only to radio audio.
+
+When the screen is closed, a brief notification appears at the top whenever the station or volume is changed.
+
+## Keys (active only when LFS is in the foreground)
+| Key | Action |
+|---|---|
+| F7 | Open/close the screen |
+| Ctrl+Alt+← / → | Previous / next station |
+| Ctrl+Alt+↓ | Play / stop |
+| Ctrl+Alt+PgUp / PgDn | Radio volume |
+
+`LFS\lfsradyo\ayarlar.ini` → `KeyMenu`, `KeyNext`, `KeyPrev`, `KeyStop`, `KeyVolUp`, `KeyVolDown`
+(e.g., `F8`, `Ctrl+Shift+R`, `NumPad5`, `MediaNext`). Modify these while LFS is closed.
+
+## Stations
+- Public categories: **Favorites**, **Local**, **World** (most popular, excluding the local country), **Pop, Rock,
+Rap / Hip-Hop, Electronic, Jazz, Classical, News** (global, based on radio-browser tags). Lists
+are stored as `lfsradyo\kategori_*.txt` and refresh automatically every 14 days.
+- Star icon next to a station → Favorites (`lfsradyo\favoriler.txt`).
+- Local: Radio stations based on the LFS language setting (`cfg.txt` → `Language`): Turkish → TR, German → DE, English → GB, etc.
+- If `lfsradyo\radyolar_TR.txt` is missing, the 40 most popular stations are downloaded from radio-browser.info (the refresh button also triggers this download).
+- Plain text format: `Radio Name | stream URL`. You can reorder, delete, or add your own stations.
+- Pinning a country: `ayarlar.ini` → `Country=TR`. `AutoPlay=1`: Automatically play the last station when LFS starts.
+
+## Troubleshooting
+`LFS\lfsradyo\log.txt`. The lines "Present hook set" and "Game frame captured" indicate that the interface has been rendered,
+while "Key: F7" indicates that the key has been detected.
+===============================================================
+# LFS Radyo
+
+Live for Speed için oyun içi radyo, Spotify / YouTube Music kontrolü ve ekolayzır.
+**Exe yok, InSim yok**: tek bir `dsound.dll` LFS klasörüne konur; arayüz doğrudan oyun ekranına çizilir.
+
+- LFS ses için zaten `dsound.dll` yükler. Bu DLL oyun sesini Windows'un gerçek DirectSound'una iletir,
+  yanında radyoyu başlatır. Weather (`d3d11.dll`) ve RFS (`dinput8.dll`) ile çakışmaz.
+- Yalnız Windows'un kendi bileşenleri kullanılır: Media Foundation (MP3/AAC çözücü), WASAPI (ses çıkışı),
+  Direct3D 11 (arayüz), WinRT medya kontrolü (Spotify / YT Music). Ek DLL yok.
+
+## Kurulum
+1. LFS kapalıyken `bin\dll\dsound.dll` dosyasını LFS klasörüne (`LFS.exe`'nin yanına) kopyala.
+2. LFS'i aç, **F7**.
+
+Kaldırmak için `dsound.dll`'i sil. Ayarlar ve listeler `LFS\lfsradyo\` klasöründe.
+
+## F7 ekranı
+**Radyo**
+- Çalan istasyon, canlı rozeti, şarkı adı (yayın gönderiyorsa) ve canlı spektrum
+- Önceki / Çal-Durdur / Sonraki, ses kaydırıcısı (sürükle ya da tekerlek), sessize al
+- Kaydırılabilir istasyon listesi (tekerlek), yenile düğmesi
+- MP3, AAC, HLS (m3u8) ve .m3u/.pls yayınları
+
+**Spotify / YT Music**
+- Windows'ta çalan medyayı gösterir: Spotify uygulaması, tarayıcıda YouTube Music (Chrome, Edge, Firefox…)
+- Kapak resmi, şarkı, sanatçı, albüm, ilerleme çubuğu; önceki / oynat-duraklat / sonraki
+- Birden fazla kaynak varsa "Kaynağı değiştir"
+- "Spotify'ı aç" / "YouTube Music'i aç" düğmeleri
+- Radyo açılınca müzik duraklar, müzik başlatılınca radyo durur
+- Not: Spotify/YouTube müziği oyunun içinden doğrudan çalınamaz (lisans/kurallar); uygulama ya da tarayıcı açık olmalı.
+
+**Ekolayzır**
+- 10 bant (31 Hz – 16 kHz), ±12 dB; hazır ayarlar: Düz, Bas, Rock, Pop, Vokal, Elektronik, Klasik
+- Sürükle: ayarla · Tekerlek: ±1 dB · Sağ tık: sıfırla · Açık/Kapalı anahtarı
+- Yalnız radyo sesine uygulanır.
+
+Ekran kapalıyken istasyon veya ses değişince üstte kısa bir bildirim çıkar.
+
+## Tuşlar (yalnız LFS ön plandayken)
+| Tuş | İş |
+|---|---|
+| F7 | Ekranı aç/kapat |
+| Ctrl+Alt+← / → | Önceki / sonraki istasyon |
+| Ctrl+Alt+↓ | Çal / durdur |
+| Ctrl+Alt+PgUp / PgDn | Radyo sesi |
+
+`LFS\lfsradyo\ayarlar.ini` → `KeyMenu`, `KeyNext`, `KeyPrev`, `KeyStop`, `KeyVolUp`, `KeyVolDown`
+(ör. `F8`, `Ctrl+Shift+R`, `NumPad5`, `MediaNext`). LFS kapalıyken değiştirin.
+
+## İstasyonlar
+- Kategoriler herkese açık: **Favoriler**, **Yerli**, **Dünya** (yerli ülke hariç en popülerler), **Pop, Rock,
+  Rap / Hip-Hop, Elektronik, Jazz, Klasik, Haber** (dünya geneli, radio-browser etiketleri). Listeler
+  `lfsradyo\kategori_*.txt` olarak saklanır, 14 günde bir kendiliğinden yenilenir.
+- İstasyonun yanındaki yıldız → Favoriler (`lfsradyo\favoriler.txt`).
+- Yerli: LFS dili (`cfg.txt` → `Language`) neyse o ülkenin radyoları: Türkçe → TR, Deutsch → DE, English → GB …
+- `lfsradyo\radyolar_TR.txt` yoksa radio-browser.info'dan en popüler 40 istasyon indirilir (yenile düğmesi de indirir).
+- Düz metin: `Radyo Adı | yayın adresi`. Sırala, sil, kendi radyonu ekle.
+- Ülkeyi sabitlemek: `ayarlar.ini` → `Country=TR`. `AutoPlay=1`: LFS açılınca son radyoyu çal.
+
+## Sorun giderme
+`LFS\lfsradyo\log.txt`. "Present kancasi kuruldu" ve "Oyun karesi yakalandi" satırları arayüzün çizildiğini,
+"Tus: F7" tuşun algılandığını gösterir.
